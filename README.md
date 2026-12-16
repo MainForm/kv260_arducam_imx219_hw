@@ -38,35 +38,35 @@ Video Frame Buffer Write     ──  NV12 → DDR
 | 보드 정의 | KV260 SOM 2.0, KV260 Carrier 1.3 |
 | 최상위 모듈 | `design_1_wrapper` |
 
-Vivado에서 [프로젝트 설정](project_info.tcl)에 지정된 보드 정의를 사용할 수 있는지 확인하세요. 아래 명령은 `git`과 `vivado`를 실행할 수 있는 PowerShell 환경을 기준으로 합니다.
+Vivado에서 [프로젝트 설정](project_info.tcl)에 지정된 보드 정의를 사용할 수 있는지 확인하세요.
 
 ### 2. 소스와 서브모듈 받기
 
-```powershell
+```sh
 git clone --recurse-submodules https://github.com/MainForm/kv260_arducam_imx219_hw.git
-Set-Location kv260_arducam_imx219_hw
+cd kv260_arducam_imx219_hw
 ```
 
 이미 저장소를 받았는데 `scripts/`가 비어 있다면 저장소 루트에서 `git submodule update --init --recursive`를 실행하세요. 이 디렉터리에는 프로젝트 복원에 사용하는 [Digilent Vivado Scripts](https://github.com/MainForm/digilent-vivado-scripts)가 들어 있습니다.
 
 ### 3. 프로젝트 생성 및 비트스트림 빌드
 
-처음 복원할 때 저장소 루트에서 다음 명령을 실행합니다. `-b` 옵션을 사용하면 프로젝트 생성부터 합성, 구현, 비트스트림 생성까지 진행합니다.
+Linux 빌드 PC에서 Vivado 환경을 설정한 뒤 저장소 루트에서 아래 명령을 실행하세요. 터미널에서 `vivado` 명령을 찾을 수 없다면 Vivado 설치 디렉터리의 `settings64.sh`를 `source`로 불러오세요.
 
-```powershell
-$xpr = Join-Path $PWD.Path 'proj/kv260_arducam_hw.xpr'
-vivado -mode batch -source scripts/checkout.tcl -tclargs -x "$xpr" -b
+```bash
+vivado -mode batch -source scripts/checkout.tcl \
+    -tclargs -x "$PWD/proj/kv260_arducam_hw.xpr" -b
 ```
 
-설계를 먼저 살펴보려면 명령 끝의 `-b`를 생략하세요. 이후에는 생성된 `proj/kv260_arducam_hw.xpr`을 Vivado에서 열어 작업하고 **Generate Bitstream**으로 빌드합니다.
+`-b` 옵션을 사용하면 프로젝트를 생성한 뒤 합성, 구현, 비트스트림 생성까지 진행합니다. 프로젝트만 복원하려면 마지막의 `-b`를 생략하세요. 생성된 `proj/kv260_arducam_hw.xpr`을 Vivado에서 열면 설계를 확인하고 **Generate Bitstream**으로 빌드할 수 있습니다.
 
 ### 4. 비트스트림을 포함한 XSA 내보내기
 
-비트스트림 생성이 성공한 뒤 Vivado에서 프로젝트를 닫고 저장소 루트에서 실행합니다.
+비트스트림 생성이 완료되면 같은 Linux 터미널에서 저장소 루트를 기준으로 다음 명령을 실행하세요. Vivado GUI에 프로젝트가 열려 있다면 먼저 닫으세요.
 
-```powershell
-$xpr = Join-Path $PWD.Path 'proj/kv260_arducam_hw.xpr'
-vivado -mode batch -source scripts/export_xsa.tcl -tclargs -x "$xpr"
+```bash
+vivado -mode batch -source scripts/export_xsa.tcl \
+    -tclargs -x "$PWD/proj/kv260_arducam_hw.xpr"
 ```
 
 기본 출력 파일은 `hw_handoff/design_1_wrapper.xsa`입니다. 같은 이름의 파일이 있으면 덮어씁니다.
