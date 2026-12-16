@@ -14,6 +14,7 @@
 !src/
 !hw_handoff/
 !scripts
+!edf/
 
 # vivado workspace
 proj/*
