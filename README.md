@@ -93,6 +93,7 @@ sh scripts/imx219-init.sh 1080p30 frame.nv12
 
 | 경로 | 용도 |
 | --- | --- |
+| [repo/local/dpu/](repo/local/dpu/) | AMD(Xilinx) Vitis AI 3.0용 DPUCZDX8G v4.1 IP 저장소 ([공식 배포 안내](https://github.com/Xilinx/Vitis-AI/blob/v3.0/dpu/README.md), [원본 배포 파일](https://www.xilinx.com/bin/public/openDownload?filename=DPUCZDX8G_ip_repo_VAI_v3.0.tar.gz)) |
 | [src/bd/design_1.tcl](src/bd/design_1.tcl) | IP 설정과 블록 간 연결 복원 |
 | [src/constraints/design_1_pin.xdc](src/constraints/design_1_pin.xdc) | 카메라 활성화 및 팬 제어 핀 제약 |
 | [project_info.tcl](project_info.tcl) | 디바이스, 보드, 프로젝트 속성 설정 |
