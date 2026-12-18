@@ -138,6 +138,8 @@ xilinx.com:ip:v_proc_ss:*\
 xilinx.com:ip:xlconcat:*\
 xilinx.com:ip:xlslice:*\
 xilinx.com:ip:zynq_ultra_ps_e:*\
+xilinx.com:ip:vcu:*\
+xilinx.com:ip:dpuczdx8g:*\
 "
 
    set list_ips_missing ""
@@ -242,11 +244,14 @@ proc create_root_design { parentCell } {
     CONFIG.CLKOUT3_REQUESTED_OUT_FREQ {200.000} \
     CONFIG.CLKOUT3_USED {true} \
     CONFIG.CLKOUT4_DRIVES {Buffer} \
+    CONFIG.CLKOUT4_REQUESTED_OUT_FREQ {50.000} \
+    CONFIG.CLKOUT4_USED {true} \
     CONFIG.CLKOUT5_DRIVES {Buffer} \
     CONFIG.CLKOUT6_DRIVES {Buffer} \
     CONFIG.CLKOUT7_DRIVES {Buffer} \
     CONFIG.CLK_OUT2_PORT {clk_out2_video} \
     CONFIG.CLK_OUT3_PORT {clk_out3_phy} \
+    CONFIG.CLK_OUT4_PORT {clk_out4_vcu} \
     CONFIG.FEEDBACK_SOURCE {FDBK_AUTO} \
     CONFIG.MMCM_BANDWIDTH {OPTIMIZED} \
     CONFIG.MMCM_CLKFBOUT_MULT_F {12.000} \
@@ -254,7 +259,7 @@ proc create_root_design { parentCell } {
     CONFIG.MMCM_CLKOUT1_DIVIDE {6} \
     CONFIG.MMCM_CLKOUT2_DIVIDE {6} \
     CONFIG.MMCM_COMPENSATION {AUTO} \
-    CONFIG.NUM_OUT_CLKS {3} \
+    CONFIG.NUM_OUT_CLKS {4} \
     CONFIG.PRIMITIVE {MMCM} \
     CONFIG.PRIM_SOURCE {No_buffer} \
     CONFIG.RESET_PORT {resetn} \
@@ -298,7 +303,7 @@ proc create_root_design { parentCell } {
 
   # Create instance: ps8_0_axi_periph_1, and set properties
   set ps8_0_axi_periph_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect ps8_0_axi_periph_1 ]
-  set_property CONFIG.NUM_MI {5} $ps8_0_axi_periph_1
+  set_property CONFIG.NUM_MI {7} $ps8_0_axi_periph_1
 
 
   # Create instance: rpi_cam_en, and set properties
@@ -412,7 +417,7 @@ proc create_root_design { parentCell } {
 
   # Create instance: xlconcat_0, and set properties
   set xlconcat_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat xlconcat_0 ]
-  set_property CONFIG.NUM_PORTS {5} $xlconcat_0
+  set_property CONFIG.NUM_PORTS {7} $xlconcat_0
 
 
   # Create instance: xlslice_0, and set properties
@@ -795,6 +800,8 @@ MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 
     CONFIG.PSU__ACPU3__POWER__ON {1} \
     CONFIG.PSU__ACTUAL__IP {1} \
     CONFIG.PSU__ACT_DDR_FREQ_MHZ {1066.656006} \
+    CONFIG.PSU__AFI0_COHERENCY {0} \
+    CONFIG.PSU__AFI1_COHERENCY {0} \
     CONFIG.PSU__AUX_REF_CLK__FREQMHZ {33.333} \
     CONFIG.PSU__CAN0_LOOP_CAN1__ENABLE {0} \
     CONFIG.PSU__CAN0__PERIPHERAL__ENABLE {0} \
@@ -1330,7 +1337,7 @@ Firmware| SA:0xFF410000; SIZE:640; UNIT:KB; RegionTZ:Secure; WrAllowed:Read/Writ
 SA:0xFF9A0000; SIZE:64; UNIT:KB; RegionTZ:Secure; WrAllowed:Read/Write; subsystemId:PMU Firmware|SA:0xFF5E0000 ; SIZE:2560; UNIT:KB; RegionTZ:Secure ; WrAllowed:Read/Write; subsystemId:Secure Subsystem|SA:0xFFCC0000\
 ; SIZE:64; UNIT:KB; RegionTZ:Secure ; WrAllowed:Read/Write; subsystemId:Secure Subsystem|SA:0xFF180000 ; SIZE:768; UNIT:KB; RegionTZ:Secure ; WrAllowed:Read/Write; subsystemId:Secure Subsystem|SA:0xFF9A0000\
 ; SIZE:64; UNIT:KB; RegionTZ:Secure ; WrAllowed:Read/Write; subsystemId:Secure Subsystem} \
-    CONFIG.PSU__PROTECTION__MASTERS {USB1:NonSecure;0|USB0:NonSecure;1|S_AXI_LPD:NA;0|S_AXI_HPC1_FPD:NA;0|S_AXI_HPC0_FPD:NA;0|S_AXI_HP3_FPD:NA;0|S_AXI_HP2_FPD:NA;1|S_AXI_HP1_FPD:NA;0|S_AXI_HP0_FPD:NA;0|S_AXI_ACP:NA;0|S_AXI_ACE:NA;0|SD1:NonSecure;1|SD0:NonSecure;0|SATA1:NonSecure;0|SATA0:NonSecure;0|RPU1:Secure;1|RPU0:Secure;1|QSPI:NonSecure;1|PMU:NA;1|PCIe:NonSecure;0|NAND:NonSecure;0|LDMA:NonSecure;1|GPU:NonSecure;1|GEM3:NonSecure;1|GEM2:NonSecure;0|GEM1:NonSecure;0|GEM0:NonSecure;0|FDMA:NonSecure;1|DP:NonSecure;1|DAP:NA;1|Coresight:NA;1|CSU:NA;1|APU:NA;1}\
+    CONFIG.PSU__PROTECTION__MASTERS {USB1:NonSecure;0|USB0:NonSecure;1|S_AXI_LPD:NA;0|S_AXI_HPC1_FPD:NA;1|S_AXI_HPC0_FPD:NA;1|S_AXI_HP3_FPD:NA;1|S_AXI_HP2_FPD:NA;1|S_AXI_HP1_FPD:NA;1|S_AXI_HP0_FPD:NA;1|S_AXI_ACP:NA;0|S_AXI_ACE:NA;0|SD1:NonSecure;1|SD0:NonSecure;0|SATA1:NonSecure;0|SATA0:NonSecure;0|RPU1:Secure;1|RPU0:Secure;1|QSPI:NonSecure;1|PMU:NA;1|PCIe:NonSecure;0|NAND:NonSecure;0|LDMA:NonSecure;1|GPU:NonSecure;1|GEM3:NonSecure;1|GEM2:NonSecure;0|GEM1:NonSecure;0|GEM0:NonSecure;0|FDMA:NonSecure;1|DP:NonSecure;1|DAP:NA;1|Coresight:NA;1|CSU:NA;1|APU:NA;1}\
 \
     CONFIG.PSU__PROTECTION__MASTERS_TZ {GEM0:NonSecure|SD1:NonSecure|GEM2:NonSecure|GEM1:NonSecure|GEM3:NonSecure|PCIe:NonSecure|DP:NonSecure|NAND:NonSecure|GPU:NonSecure|USB1:NonSecure|USB0:NonSecure|LDMA:NonSecure|FDMA:NonSecure|QSPI:NonSecure|SD0:NonSecure}\
 \
@@ -1354,7 +1361,12 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
     CONFIG.PSU__RPU_COHERENCY {0} \
     CONFIG.PSU__RPU__POWER__ON {1} \
     CONFIG.PSU__SATA__PERIPHERAL__ENABLE {0} \
+    CONFIG.PSU__SAXIGP0__DATA_WIDTH {128} \
+    CONFIG.PSU__SAXIGP1__DATA_WIDTH {128} \
+    CONFIG.PSU__SAXIGP2__DATA_WIDTH {128} \
+    CONFIG.PSU__SAXIGP3__DATA_WIDTH {128} \
     CONFIG.PSU__SAXIGP4__DATA_WIDTH {128} \
+    CONFIG.PSU__SAXIGP5__DATA_WIDTH {128} \
     CONFIG.PSU__SD0__CLK_100_SDR_OTAP_DLY {0x3} \
     CONFIG.PSU__SD0__CLK_200_SDR_OTAP_DLY {0x3} \
     CONFIG.PSU__SD0__CLK_50_DDR_ITAP_DLY {0x3D} \
@@ -1471,12 +1483,12 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
     CONFIG.PSU__USE__STM {0} \
     CONFIG.PSU__USE__S_AXI_ACE {0} \
     CONFIG.PSU__USE__S_AXI_ACP {0} \
-    CONFIG.PSU__USE__S_AXI_GP0 {0} \
-    CONFIG.PSU__USE__S_AXI_GP1 {0} \
-    CONFIG.PSU__USE__S_AXI_GP2 {0} \
-    CONFIG.PSU__USE__S_AXI_GP3 {0} \
+    CONFIG.PSU__USE__S_AXI_GP0 {1} \
+    CONFIG.PSU__USE__S_AXI_GP1 {1} \
+    CONFIG.PSU__USE__S_AXI_GP2 {1} \
+    CONFIG.PSU__USE__S_AXI_GP3 {1} \
     CONFIG.PSU__USE__S_AXI_GP4 {1} \
-    CONFIG.PSU__USE__S_AXI_GP5 {0} \
+    CONFIG.PSU__USE__S_AXI_GP5 {1} \
     CONFIG.PSU__USE__S_AXI_GP6 {0} \
     CONFIG.PSU__USE__USB3_0_HUB {0} \
     CONFIG.PSU__USE__USB3_1_HUB {0} \
@@ -1515,10 +1527,96 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   ] $ttc0_slice
 
 
+  # Create instance: vcu_0, and set properties
+  set vcu_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:vcu vcu_0 ]
+  set_property -dict [list \
+    CONFIG.AXI_ENC_CLK {200} \
+    CONFIG.ENABLE_DECODER {FALSE} \
+    CONFIG.ENABLE_ENCODER {TRUE} \
+    CONFIG.ENC_CLK {200} \
+    CONFIG.ENC_COLOR_DEPTH {0} \
+    CONFIG.ENC_COLOR_FORMAT {0} \
+    CONFIG.ENC_FPS {1} \
+    CONFIG.ENC_FRAME_SIZE {3} \
+    CONFIG.ENC_VIDEO_STANDARD {1} \
+  ] $vcu_0
+
+
+  # Create instance: vcu_smc_hp0, and set properties
+  set vcu_smc_hp0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect vcu_smc_hp0 ]
+  set_property CONFIG.NUM_SI {1} $vcu_smc_hp0
+
+
+  # Create instance: vcu_smc_hp1, and set properties
+  set vcu_smc_hp1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect vcu_smc_hp1 ]
+  set_property CONFIG.NUM_SI {1} $vcu_smc_hp1
+
+
+  # Create instance: vcu_smc_hp3, and set properties
+  set vcu_smc_hp3 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect vcu_smc_hp3 ]
+  set_property CONFIG.NUM_SI {1} $vcu_smc_hp3
+
+
+  # Create instance: vcu_reset_slice, and set properties
+  set vcu_reset_slice [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice vcu_reset_slice ]
+  set_property -dict [list \
+    CONFIG.DIN_FROM {5} \
+    CONFIG.DIN_TO {5} \
+    CONFIG.DIN_WIDTH {95} \
+  ] $vcu_reset_slice
+
+
+  # Create instance: dpuczdx8g_0, and set properties
+  set dpuczdx8g_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:dpuczdx8g dpuczdx8g_0 ]
+  set_property -dict [list \
+    CONFIG.ARCH {3136} \
+    CONFIG.S_AXI_CLK_INDEPENDENT {0} \
+    CONFIG.TIME_DAY {17} \
+    CONFIG.TIME_HOUR {7} \
+    CONFIG.TIME_MONTH {12} \
+    CONFIG.TIME_QUARTER {2} \
+    CONFIG.TIME_YEAR {26} \
+    CONFIG.URAM_N_USER {48} \
+  ] $dpuczdx8g_0
+
+
+  # Create instance: clk_wiz_dpu, and set properties
+  set clk_wiz_dpu [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz clk_wiz_dpu ]
+  set_property -dict [list \
+    CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {200.000} \
+    CONFIG.CLKOUT2_REQUESTED_OUT_FREQ {400.000} \
+    CONFIG.CLKOUT2_USED {true} \
+    CONFIG.PRIM_SOURCE {No_buffer} \
+    CONFIG.RESET_PORT {resetn} \
+    CONFIG.RESET_TYPE {ACTIVE_LOW} \
+  ] $clk_wiz_dpu
+
+
+  # Create instance: rst_dpu_200M, and set properties
+  set rst_dpu_200M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst_dpu_200M ]
+
+  # Create instance: rst_dpu_400M, and set properties
+  set rst_dpu_400M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst_dpu_400M ]
+
+  # Create instance: dpu_smc_hpc0, and set properties
+  set dpu_smc_hpc0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect dpu_smc_hpc0 ]
+  set_property CONFIG.NUM_SI {2} $dpu_smc_hpc0
+
+
+  # Create instance: dpu_smc_hpc1, and set properties
+  set dpu_smc_hpc1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect dpu_smc_hpc1 ]
+  set_property CONFIG.NUM_SI {1} $dpu_smc_hpc1
+
+
   # Create interface connections
   connect_bd_intf_net -intf_net axi_iic_0_IIC [get_bd_intf_ports hda_iic_switch] [get_bd_intf_pins axi_iic_0/IIC]
   connect_bd_intf_net -intf_net axi_smc_M00_AXI [get_bd_intf_pins axi_smc/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP2_FPD]
   connect_bd_intf_net -intf_net axis_subset_converter_10_8_out [get_bd_intf_pins axis_subset_converter_10_8/M_AXIS] [get_bd_intf_pins v_demosaic_0/s_axis_video]
+  connect_bd_intf_net -intf_net dpu_smc_hpc0_M00_AXI [get_bd_intf_pins dpu_smc_hpc0/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HPC0_FPD]
+  connect_bd_intf_net -intf_net dpu_smc_hpc1_M00_AXI [get_bd_intf_pins dpu_smc_hpc1/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HPC1_FPD]
+  connect_bd_intf_net -intf_net dpuczdx8g_0_DPU0_M_AXI_DATA0 [get_bd_intf_pins dpuczdx8g_0/DPU0_M_AXI_DATA0] [get_bd_intf_pins dpu_smc_hpc0/S00_AXI]
+  connect_bd_intf_net -intf_net dpuczdx8g_0_DPU0_M_AXI_DATA1 [get_bd_intf_pins dpuczdx8g_0/DPU0_M_AXI_DATA1] [get_bd_intf_pins dpu_smc_hpc1/S00_AXI]
+  connect_bd_intf_net -intf_net dpuczdx8g_0_DPU0_M_AXI_INSTR [get_bd_intf_pins dpuczdx8g_0/DPU0_M_AXI_INSTR] [get_bd_intf_pins dpu_smc_hpc0/S01_AXI]
   connect_bd_intf_net -intf_net mipi_csi2_rx_subsyst_0_video_out [get_bd_intf_pins mipi_csi2_rx_subsyst_0/video_out] [get_bd_intf_pins axis_subset_converter_10_8/S_AXIS]
   connect_bd_intf_net -intf_net mipi_csi_raspi_1 [get_bd_intf_ports mipi_csi_raspi] [get_bd_intf_pins mipi_csi2_rx_subsyst_0/mipi_phy_if]
   connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M00_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M00_AXI] [get_bd_intf_pins v_demosaic_0/s_axi_CTRL]
@@ -1526,6 +1624,8 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M02_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M02_AXI] [get_bd_intf_pins v_gamma_lut_0/s_axi_CTRL]
   connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M03_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M03_AXI] [get_bd_intf_pins v_proc_ss_csc/s_axi_ctrl]
   connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M04_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M04_AXI] [get_bd_intf_pins v_proc_ss_scaler/s_axi_ctrl]
+  connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M05_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M05_AXI] [get_bd_intf_pins vcu_0/S_AXI_LITE]
+  connect_bd_intf_net -intf_net ps8_0_axi_periph_1_M06_AXI [get_bd_intf_pins ps8_0_axi_periph_1/M06_AXI] [get_bd_intf_pins dpuczdx8g_0/S_AXI]
   connect_bd_intf_net -intf_net ps8_0_axi_periph_M00_AXI [get_bd_intf_pins axi_iic_0/S_AXI] [get_bd_intf_pins ps8_0_axi_periph/M00_AXI]
   connect_bd_intf_net -intf_net ps8_0_axi_periph_M01_AXI [get_bd_intf_pins mipi_csi2_rx_subsyst_0/csirxss_s_axi] [get_bd_intf_pins ps8_0_axi_periph/M01_AXI]
   connect_bd_intf_net -intf_net v_demosaic_0_m_axis_video [get_bd_intf_pins v_demosaic_0/m_axis_video] [get_bd_intf_pins v_gamma_lut_0/s_axis_video]
@@ -1533,6 +1633,12 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   connect_bd_intf_net -intf_net v_gamma_lut_0_m_axis_video [get_bd_intf_pins v_gamma_lut_0/m_axis_video] [get_bd_intf_pins v_proc_ss_csc/s_axis]
   connect_bd_intf_net -intf_net v_proc_ss_0_m_axis [get_bd_intf_pins v_proc_ss_csc/m_axis] [get_bd_intf_pins v_proc_ss_scaler/s_axis]
   connect_bd_intf_net -intf_net v_proc_ss_scaler_m_axis [get_bd_intf_pins v_frmbuf_wr_0/s_axis_video] [get_bd_intf_pins v_proc_ss_scaler/m_axis]
+  connect_bd_intf_net -intf_net vcu_0_M_AXI_ENC0 [get_bd_intf_pins vcu_0/M_AXI_ENC0] [get_bd_intf_pins vcu_smc_hp0/S00_AXI]
+  connect_bd_intf_net -intf_net vcu_0_M_AXI_ENC1 [get_bd_intf_pins vcu_0/M_AXI_ENC1] [get_bd_intf_pins vcu_smc_hp1/S00_AXI]
+  connect_bd_intf_net -intf_net vcu_0_M_AXI_MCU [get_bd_intf_pins vcu_0/M_AXI_MCU] [get_bd_intf_pins vcu_smc_hp3/S00_AXI]
+  connect_bd_intf_net -intf_net vcu_smc_hp0_M00_AXI [get_bd_intf_pins vcu_smc_hp0/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP0_FPD]
+  connect_bd_intf_net -intf_net vcu_smc_hp1_M00_AXI [get_bd_intf_pins vcu_smc_hp1/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP1_FPD]
+  connect_bd_intf_net -intf_net vcu_smc_hp3_M00_AXI [get_bd_intf_pins vcu_smc_hp3/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/S_AXI_HP3_FPD]
   connect_bd_intf_net -intf_net zynq_ultra_ps_e_0_M_AXI_HPM0_FPD [get_bd_intf_pins ps8_0_axi_periph_1/S00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/M_AXI_HPM0_FPD]
   connect_bd_intf_net -intf_net zynq_ultra_ps_e_0_M_AXI_HPM0_LPD [get_bd_intf_pins ps8_0_axi_periph/S00_AXI] [get_bd_intf_pins zynq_ultra_ps_e_0/M_AXI_HPM0_LPD]
 
@@ -1547,7 +1653,9 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins ps8_0_axi_periph/M01_ACLK] \
   [get_bd_pins ps8_0_axi_periph/S00_ACLK] \
   [get_bd_pins rst_clk_wiz_0_100M/slowest_sync_clk] \
-  [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_lpd_aclk]
+  [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_lpd_aclk] \
+  [get_bd_pins ps8_0_axi_periph_1/M05_ACLK] \
+  [get_bd_pins vcu_0/s_axi_lite_aclk]
   connect_bd_net -net clk_wiz_0_clk_out2_video  [get_bd_pins clk_wiz_0/clk_out2_video] \
   [get_bd_pins axi_smc/aclk] \
   [get_bd_pins mipi_csi2_rx_subsyst_0/video_aclk] \
@@ -1567,12 +1675,38 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins v_proc_ss_scaler/aclk_ctrl] \
   [get_bd_pins zynq_ultra_ps_e_0/maxihpm0_fpd_aclk] \
   [get_bd_pins zynq_ultra_ps_e_0/saxihp2_fpd_aclk] \
-  [get_bd_pins axis_subset_converter_10_8/aclk]
+  [get_bd_pins axis_subset_converter_10_8/aclk] \
+  [get_bd_pins vcu_0/m_axi_enc_aclk] \
+  [get_bd_pins vcu_0/m_axi_mcu_aclk] \
+  [get_bd_pins vcu_smc_hp0/aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp0_fpd_aclk] \
+  [get_bd_pins vcu_smc_hp1/aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp1_fpd_aclk] \
+  [get_bd_pins vcu_smc_hp3/aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihp3_fpd_aclk]
   connect_bd_net -net clk_wiz_0_clk_out3_phy  [get_bd_pins clk_wiz_0/clk_out3_phy] \
   [get_bd_pins mipi_csi2_rx_subsyst_0/dphy_clk_200M]
+  connect_bd_net -net clk_wiz_0_clk_out4_vcu  [get_bd_pins clk_wiz_0/clk_out4_vcu] \
+  [get_bd_pins vcu_0/pll_ref_clk]
   connect_bd_net -net clk_wiz_0_locked  [get_bd_pins clk_wiz_0/locked] \
   [get_bd_pins rst_clk_wiz_0_100M/dcm_locked] \
   [get_bd_pins rst_clk_wiz_0_200M/dcm_locked]
+  connect_bd_net -net clk_wiz_dpu_clk_out1  [get_bd_pins clk_wiz_dpu/clk_out1] \
+  [get_bd_pins rst_dpu_200M/slowest_sync_clk] \
+  [get_bd_pins dpuczdx8g_0/m_axi_dpu_aclk] \
+  [get_bd_pins dpu_smc_hpc0/aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihpc0_fpd_aclk] \
+  [get_bd_pins dpu_smc_hpc1/aclk] \
+  [get_bd_pins zynq_ultra_ps_e_0/saxihpc1_fpd_aclk] \
+  [get_bd_pins ps8_0_axi_periph_1/M06_ACLK]
+  connect_bd_net -net clk_wiz_dpu_clk_out2  [get_bd_pins clk_wiz_dpu/clk_out2] \
+  [get_bd_pins rst_dpu_400M/slowest_sync_clk] \
+  [get_bd_pins dpuczdx8g_0/dpu_2x_clk]
+  connect_bd_net -net clk_wiz_dpu_locked  [get_bd_pins clk_wiz_dpu/locked] \
+  [get_bd_pins rst_dpu_200M/dcm_locked] \
+  [get_bd_pins rst_dpu_400M/dcm_locked]
+  connect_bd_net -net dpuczdx8g_0_dpu0_interrupt  [get_bd_pins dpuczdx8g_0/dpu0_interrupt] \
+  [get_bd_pins xlconcat_0/In6]
   connect_bd_net -net mipi_csi2_rx_subsyst_0_csirxss_csi_irq  [get_bd_pins mipi_csi2_rx_subsyst_0/csirxss_csi_irq] \
   [get_bd_pins xlconcat_0/In1]
   connect_bd_net -net rpi_cam_en_dout  [get_bd_pins rpi_cam_en/dout] \
@@ -1583,7 +1717,8 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins ps8_0_axi_periph/ARESETN] \
   [get_bd_pins ps8_0_axi_periph/M00_ARESETN] \
   [get_bd_pins ps8_0_axi_periph/M01_ARESETN] \
-  [get_bd_pins ps8_0_axi_periph/S00_ARESETN]
+  [get_bd_pins ps8_0_axi_periph/S00_ARESETN] \
+  [get_bd_pins ps8_0_axi_periph_1/M05_ARESETN]
   connect_bd_net -net rst_clk_wiz_0_200M_peripheral_aresetn  [get_bd_pins rst_clk_wiz_0_200M/peripheral_aresetn] \
   [get_bd_pins axi_smc/aresetn] \
   [get_bd_pins mipi_csi2_rx_subsyst_0/video_aresetn] \
@@ -1594,7 +1729,17 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins ps8_0_axi_periph_1/M03_ARESETN] \
   [get_bd_pins ps8_0_axi_periph_1/M04_ARESETN] \
   [get_bd_pins ps8_0_axi_periph_1/S00_ARESETN] \
-  [get_bd_pins axis_subset_converter_10_8/aresetn]
+  [get_bd_pins axis_subset_converter_10_8/aresetn] \
+  [get_bd_pins vcu_smc_hp0/aresetn] \
+  [get_bd_pins vcu_smc_hp1/aresetn] \
+  [get_bd_pins vcu_smc_hp3/aresetn]
+  connect_bd_net -net rst_dpu_200M_peripheral_aresetn  [get_bd_pins rst_dpu_200M/peripheral_aresetn] \
+  [get_bd_pins dpuczdx8g_0/m_axi_dpu_aresetn] \
+  [get_bd_pins dpu_smc_hpc0/aresetn] \
+  [get_bd_pins dpu_smc_hpc1/aresetn] \
+  [get_bd_pins ps8_0_axi_periph_1/M06_ARESETN]
+  connect_bd_net -net rst_dpu_400M_peripheral_aresetn  [get_bd_pins rst_dpu_400M/peripheral_aresetn] \
+  [get_bd_pins dpuczdx8g_0/dpu_2x_resetn]
   connect_bd_net -net ttc0_slice_din  [get_bd_pins zynq_ultra_ps_e_0/emio_ttc0_wave_o] \
   [get_bd_pins ttc0_slice/Din]
   connect_bd_net -net ttc0_slice_dout  [get_bd_pins ttc0_slice/Dout] \
@@ -1605,6 +1750,10 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins xlconcat_0/In4]
   connect_bd_net -net v_gamma_lut_0_interrupt  [get_bd_pins v_gamma_lut_0/interrupt] \
   [get_bd_pins xlconcat_0/In3]
+  connect_bd_net -net vcu_0_vcu_host_interrupt  [get_bd_pins vcu_0/vcu_host_interrupt] \
+  [get_bd_pins xlconcat_0/In5]
+  connect_bd_net -net vcu_reset_slice_Dout  [get_bd_pins vcu_reset_slice/Dout] \
+  [get_bd_pins vcu_0/vcu_resetn]
   connect_bd_net -net xlconcat_0_dout  [get_bd_pins xlconcat_0/dout] \
   [get_bd_pins zynq_ultra_ps_e_0/pl_ps_irq1]
   connect_bd_net -net xlslice_0_Dout  [get_bd_pins xlslice_0/Dout] \
@@ -1622,24 +1771,55 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   [get_bd_pins xlslice_1/Din] \
   [get_bd_pins xlslice_2/Din] \
   [get_bd_pins xlslice_3/Din] \
-  [get_bd_pins xlslice_4/Din]
+  [get_bd_pins xlslice_4/Din] \
+  [get_bd_pins vcu_reset_slice/Din]
   connect_bd_net -net zynq_ultra_ps_e_0_pl_clk0  [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] \
-  [get_bd_pins clk_wiz_0/clk_in1]
+  [get_bd_pins clk_wiz_0/clk_in1] \
+  [get_bd_pins clk_wiz_dpu/clk_in1]
   connect_bd_net -net zynq_ultra_ps_e_0_pl_resetn0  [get_bd_pins zynq_ultra_ps_e_0/pl_resetn0] \
   [get_bd_pins clk_wiz_0/resetn] \
   [get_bd_pins rst_clk_wiz_0_100M/ext_reset_in] \
-  [get_bd_pins rst_clk_wiz_0_200M/ext_reset_in]
+  [get_bd_pins rst_clk_wiz_0_200M/ext_reset_in] \
+  [get_bd_pins clk_wiz_dpu/resetn] \
+  [get_bd_pins rst_dpu_200M/ext_reset_in] \
+  [get_bd_pins rst_dpu_400M/ext_reset_in]
 
   # Create address segments
   assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces v_frmbuf_wr_0/Data_m_axi_mm_video] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP4/HP2_DDR_LOW] -force
   assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces v_frmbuf_wr_0/Data_m_axi_mm_video] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP4/HP2_QSPI] -force
   assign_bd_address -offset 0x80030000 -range 0x00010000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs axi_iic_0/S_AXI/Reg] -force
+  assign_bd_address -offset 0xA1000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs dpuczdx8g_0/S_AXI/reg0] -force
   assign_bd_address -offset 0x80002000 -range 0x00002000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs mipi_csi2_rx_subsyst_0/csirxss_s_axi/Reg] -force
   assign_bd_address -offset 0xA0010000 -range 0x00010000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs v_demosaic_0/s_axi_CTRL/Reg] -force
   assign_bd_address -offset 0xA0020000 -range 0x00010000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs v_frmbuf_wr_0/s_axi_CTRL/Reg] -force
   assign_bd_address -offset 0xA0030000 -range 0x00010000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs v_gamma_lut_0/s_axi_CTRL/Reg] -force
   assign_bd_address -offset 0xA0040000 -range 0x00010000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs v_proc_ss_csc/s_axi_ctrl/Reg] -force
   assign_bd_address -offset 0xA0080000 -range 0x00040000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs v_proc_ss_scaler/s_axi_ctrl/Reg] -force
+  assign_bd_address -offset 0xA0100000 -range 0x00100000 -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e_0/Data] [get_bd_addr_segs vcu_0/S_AXI_LITE/Reg] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces vcu_0/Code] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP5/HP3_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces vcu_0/Code] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP5/HP3_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces vcu_0/Code] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP5/HP3_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces vcu_0/Code] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP5/HP3_QSPI] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP2/HP0_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP2/HP0_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP2/HP0_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP2/HP0_QSPI] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP3/HP1_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP3/HP1_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP3/HP1_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces vcu_0/EncData1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP3/HP1_QSPI] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA0] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_QSPI] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP1/HPC1_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP1/HPC1_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP1/HPC1_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_DATA1] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP1/HPC1_QSPI] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000800000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_INSTR] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_HIGH] -force
+  assign_bd_address -offset 0x00000000 -range 0x80000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_INSTR] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_LOW] -force
+  assign_bd_address -offset 0xFF000000 -range 0x01000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_INSTR] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_LPS_OCM] -force
+  assign_bd_address -offset 0xC0000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces dpuczdx8g_0/DPU0_M_AXI_INSTR] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP0/HPC0_QSPI] -force
 
   # Exclude Address Segments
   exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces v_frmbuf_wr_0/Data_m_axi_mm_video] [get_bd_addr_segs zynq_ultra_ps_e_0/SAXIGP4/HP2_DDR_HIGH]
@@ -1649,6 +1829,7 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
   # Restore current instance
   current_bd_instance $oldCurInst
 
+  validate_bd_design
   save_bd_design
 }
 # End of create_root_design()
@@ -1659,7 +1840,4 @@ Port;FD4A0000;FD4AFFFF;1|FPD;DPDMA;FD4C0000;FD4CFFFF;1|FPD;DDR_XMPU5_CFG;FD05000
 ##################################################################
 
 create_root_design ""
-
-
-common::send_gid_msg -ssname BD::TCL -id 2053 -severity "WARNING" "This Tcl script was generated from a block design that has not been validated. It is possible that design <$design_name> may result in errors during validation."
 
